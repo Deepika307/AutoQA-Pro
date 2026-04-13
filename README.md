@@ -24,6 +24,7 @@ It follows the **Page Object Model (POM)** design pattern and supports **data-dr
 EcommerceAT/
 │
 ├── pom.xml
+├── signup.xml
 ├── testng.xml
 │
 ├── src/
@@ -36,7 +37,7 @@ EcommerceAT/
 │   │           │   ├── LoginPage.java
 │   │           │   ├── SignupPage.java
 │   │           │   ├── CheckoutPage.java
-│   │           │   └── ContactUsPage.java
+│   │           │   └── ContactUs.java
 │   │           │
 │   │           ├── utils/
 │   │           │   ├── ExcelUtils.java
