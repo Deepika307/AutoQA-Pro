@@ -16,13 +16,13 @@ public class SignupTest extends BaseTest {
 	                       String zip, String mobile) throws Exception {
 
 	    SignupPage signup = new SignupPage(driver);
-
+	    
 	    signup.clickSignupLogin();
 
 	    Thread.sleep(2000);
 
 	    signup.enterSignupNameEmail(name, email);
-
+	    signup.selectTitle(title);
 	    Thread.sleep(2000);
 
 	    signup.fillAccountInfo(password, day, month, year);

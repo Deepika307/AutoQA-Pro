@@ -22,7 +22,7 @@ public class ProductsPage {
     By allProducts = By.className("product-image-wrapper");
     By searchBox = By.id("search_product");
     By searchBtn = By.id("submit_search");
-    By addToCartBtn = By.xpath("(//a[contains(text(),'Add to cart')])[1]");
+    By addToCartBtns = By.xpath("//a[contains(text(),'Add to cart')]");
     By continueShoppingBtn = By.xpath("//button[text()='Continue Shopping']");
     By viewCartBtn = By.xpath("//u[text()='View Cart']");
     
@@ -45,17 +45,20 @@ public class ProductsPage {
         driver.findElement(searchBtn).click();
     }
 
-    public void addFirstProductToCart() {
+    public void addTwoProductsToCart() {
 
-        WebElement addBtn = driver.findElement(addToCartBtn);
+        List<WebElement> products = driver.findElements(allProducts);
 
         JavascriptExecutor js = (JavascriptExecutor) driver;
-
-        // Scroll to Add to Cart button
-        js.executeScript("arguments[0].scrollIntoView(true);", addBtn);
-
-        // Click using JS
-        js.executeScript("arguments[0].click();", addBtn);
+        WebElement firstProduct = products.get(0);
+        WebElement firstAddBtn = firstProduct.findElement(By.xpath(".//a[contains(text(),'Add to cart')]"));
+        js.executeScript("arguments[0].scrollIntoView(true);", firstProduct);
+        js.executeScript("arguments[0].click();", firstAddBtn);
+        clickContinueShopping();
+        WebElement secondProduct = products.get(1);
+        WebElement secondAddBtn = secondProduct.findElement(By.xpath(".//a[contains(text(),'Add to cart')]"));
+        js.executeScript("arguments[0].scrollIntoView(true);", secondProduct);
+        js.executeScript("arguments[0].click();", secondAddBtn);
     }
 
     public void clickContinueShopping() {
@@ -63,7 +66,9 @@ public class ProductsPage {
     }
 
     public void clickViewCart() {
-        WebElement viewCart = driver.findElement(viewCartBtn);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        WebElement viewCart = wait.until(ExpectedConditions.elementToBeClickable(viewCartBtn));
+
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].click();", viewCart);
     }

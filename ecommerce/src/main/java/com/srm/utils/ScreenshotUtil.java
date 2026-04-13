@@ -8,19 +8,21 @@ import org.openqa.selenium.io.FileHandler;
 
 public class ScreenshotUtil {
 
-    public static void takeScreenshot(WebDriver driver, String fileName) {
+	public static String takeScreenshot(WebDriver driver, String fileName) {
 
-        try {
-            TakesScreenshot ts = (TakesScreenshot) driver;
-            File src = ts.getScreenshotAs(OutputType.FILE);
+	    try {
+	        TakesScreenshot ts = (TakesScreenshot) driver;
+	        File src = ts.getScreenshotAs(OutputType.FILE);
 
-            File dest = new File("screenshot/" + fileName + "_" + System.currentTimeMillis() + ".png");
-            FileHandler.copy(src, dest);
+	        String path = "screenshots/" + fileName + "_" + System.currentTimeMillis() + ".png";
 
-            System.out.println("Screenshot saved: " + fileName);
+	        File dest = new File(path);
+	        FileHandler.copy(src, dest);
 
-        } catch (Exception e) {
-            System.out.println("Screenshot failed: " + e.getMessage());
-        }
-    }
+	        return path;
+
+	    } catch (Exception e) {
+	        return null;
+	    }
+	}
 }

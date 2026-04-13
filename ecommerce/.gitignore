@@ -1,0 +1,30 @@
+# Maven
+target/
+
+# Logs
+*.log
+logs/
+
+# Screenshots
+screenshots/
+
+# TestNG output
+test-output/
+
+# Eclipse files
+.project
+.classpath
+.settings/
+
+# IntelliJ
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Drivers & executables
+*.exe
+*.zip
+*.rar

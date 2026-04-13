@@ -4,23 +4,12 @@
   <listeners>
     <listener class-name="com.srm.listeners.TestListener"/>
   </listeners>
-  <test thread-count="5" name="Signup Test(failed)">
-    <classes>
-      <class name="com.srm.tests.SignupTest">
-        <methods>
-          <include name="tearDown"/>
-          <include name="signupTest" invocation-numbers="0 2"/>
-          <include name="setUp"/>
-        </methods>
-      </class> <!-- com.srm.tests.SignupTest -->
-    </classes>
-  </test> <!-- Signup Test(failed) -->
   <test thread-count="5" name="Login Test(failed)">
     <classes>
       <class name="com.srm.tests.LoginTest">
         <methods>
           <include name="tearDown"/>
-          <include name="loginTest" invocation-numbers="1 2"/>
+          <include name="loginTest" invocation-numbers="0 2"/>
           <include name="setUp"/>
         </methods>
       </class> <!-- com.srm.tests.LoginTest -->

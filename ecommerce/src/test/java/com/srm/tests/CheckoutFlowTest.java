@@ -23,7 +23,7 @@ public class CheckoutFlowTest extends BaseTest {
         Thread.sleep(2000);
 
         // Add product
-        products.addFirstProductToCart();
+        products.addTwoProductsToCart();
         Thread.sleep(2000);
 
         // View cart

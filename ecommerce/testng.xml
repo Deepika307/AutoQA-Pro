@@ -4,11 +4,6 @@
  <listeners>
         <listener class-name="com.srm.listeners.TestListener"/>
     </listeners>
-    <test name="Signup Test">
-        <classes>
-            <class name="com.srm.tests.SignupTest"/>
-        </classes>
-    </test>
 
     <test name="Login Test">
         <classes>

@@ -13,13 +13,11 @@ public class LoginTest extends BaseTest {
 	                      String email, String password,
 	                      String company, String address,
 	                      String city, String state,
-	                      String zip, String mobile) throws Exception {
+	                      String zip, String mobile) {
 
 	    LoginPage login = new LoginPage(driver);
 
 	    login.login(email, password);
-
-	    Thread.sleep(3000);
 
 	    if (login.isLoggedIn()) {
 	        System.out.println("Login successful for: " + email);

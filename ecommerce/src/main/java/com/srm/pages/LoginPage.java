@@ -3,12 +3,10 @@ package com.srm.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class LoginPage {
-
-    WebDriver driver;
+public class LoginPage extends BasePage {
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
     By loginSignupBtn = By.linkText("Signup / Login");
@@ -19,19 +17,19 @@ public class LoginPage {
     By logoutBtn = By.linkText("Logout");
 
     public void clickLoginSignup() {
-        driver.findElement(loginSignupBtn).click();
+        click(loginSignupBtn);
     }
 
     public void enterEmail(String email) {
-        driver.findElement(emailField).sendKeys(email);
+        sendKeys(emailField, email);
     }
 
     public void enterPassword(String password) {
-        driver.findElement(passwordField).sendKeys(password);
+        sendKeys(passwordField, password);
     }
 
     public void clickLoginButton() {
-        driver.findElement(loginBtn).click();
+        click(loginBtn);
     }
 
     public void login(String email, String password) {
@@ -42,10 +40,11 @@ public class LoginPage {
     }
 
     public boolean isLoggedIn() {
+        waitForElement(loggedInText);
         return driver.findElement(loggedInText).isDisplayed();
     }
 
     public void clickLogout() {
-        driver.findElement(logoutBtn).click();
+        click(logoutBtn);
     }
 }

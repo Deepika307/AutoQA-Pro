@@ -3,21 +3,21 @@ package com.srm.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class SignupPage {
-
-    WebDriver driver;
+public class SignupPage extends BasePage {
 
     public SignupPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
     By signupLoginBtn = By.linkText("Signup / Login");
+
     By nameField = By.name("name");
     By emailField = By.xpath("//input[@data-qa='signup-email']");
     By signupBtn = By.xpath("//button[@data-qa='signup-button']");
 
     By titleMr = By.id("id_gender1");
     By titleMrs = By.id("id_gender2");
+
     By password = By.id("password");
     By days = By.id("days");
     By months = By.id("months");
@@ -36,42 +36,49 @@ public class SignupPage {
     By continueBtn = By.xpath("//a[@data-qa='continue-button']");
 
     public void clickSignupLogin() {
-        driver.findElement(signupLoginBtn).click();
+        click(signupLoginBtn);
     }
 
     public void enterSignupNameEmail(String name, String email) {
-        driver.findElement(nameField).sendKeys(name);
-        driver.findElement(emailField).sendKeys(email);
-        driver.findElement(signupBtn).click();
+        sendKeys(nameField, name);
+        sendKeys(emailField, email);
+        click(signupBtn);
+    }
+
+    public void selectTitle(String title) {
+        if (title.equalsIgnoreCase("Mr")) {
+            click(titleMr);
+        } else {
+            click(titleMrs);
+        }
     }
 
     public void fillAccountInfo(String passwordValue, String day, String month, String year) {
-        driver.findElement(titleMrs).click();
-        driver.findElement(password).sendKeys(passwordValue);
-        driver.findElement(days).sendKeys(day);
-        driver.findElement(months).sendKeys(month);
-        driver.findElement(years).sendKeys(year);
+        sendKeys(password, passwordValue);
+        sendKeys(days, day);
+        sendKeys(months, month);
+        sendKeys(years, year);
     }
 
     public void fillAddressInfo(String first, String last, String company,
                                 String addr, String cityVal,
                                 String stateVal, String zip, String mobileVal) {
 
-        driver.findElement(firstName).sendKeys(first);
-        driver.findElement(lastName).sendKeys(last);
-        driver.findElement(companyField).sendKeys(company);
-        driver.findElement(address).sendKeys(addr);
-        driver.findElement(city).sendKeys(cityVal);
-        driver.findElement(state).sendKeys(stateVal);
-        driver.findElement(zipcode).sendKeys(zip);
-        driver.findElement(mobile).sendKeys(mobileVal);
+        sendKeys(firstName, first);
+        sendKeys(lastName, last);
+        sendKeys(companyField, company);
+        sendKeys(address, addr);
+        sendKeys(city, cityVal);
+        sendKeys(state, stateVal);
+        sendKeys(zipcode, zip);
+        sendKeys(mobile, mobileVal);
     }
 
     public void clickCreateAccount() {
-        driver.findElement(createAccountBtn).click();
+        click(createAccountBtn);
     }
 
     public void clickContinue() {
-        driver.findElement(continueBtn).click();
+        click(continueBtn);
     }
 }
